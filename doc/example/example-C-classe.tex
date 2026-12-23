@@ -14,7 +14,7 @@ vê e pode ajustá-los: \texttt{graphicx}, \texttt{csquotes}, \texttt{microtype}
 \texttt{tabularx} e \texttt{multirow}. O template traz o conjunto mínimo. Para mudar algum
 padrão da classe, use as opções do \autoref{qua:opcoes} dentro dos colchetes, como em
 \texttt{\textbackslash documentclass[twoside, fonte=arial]\{abntex2-ufv\}}.
-Os metadados do \ac{pdf} (título e autor) e as cores dos links (pretos, com citações em azul)
+Os metadados do \ac{pdf} (título, autor, palavras-chave e idioma) e as cores dos links (pretos, com citações em azul)
 também são definidos pela classe; use \texttt{\textbackslash hypersetup\{...\}} para outra
 configuração.
 
@@ -44,14 +44,26 @@ configuração.
 \end{ilustracao}
 \end{quadro}
 
-\section{Migração do pacote para a classe}\label{sec:migracao}
+A classe confere o que recebe e explica o problema no log, em mensagens que começam com
+\texttt{Class abntex2-ufv}: valor inválido em \texttt{fonte=}, opção desconhecida (em geral,
+erro de digitação), título ou autor não informado, folha de aprovação sem banca e comandos
+do preâmbulo que redefinem um ambiente da classe (por exemplo, criar um comando
+\texttt{\textbackslash codigo} inutiliza o ambiente \texttt{codigo}).
 
-As versões 1.5 e seguintes, até a 2.0, são versões de \emph{transição}. Até a versão 1.3.1
-o uso era a classe \texttt{abntex2} com o pacote \texttt{abntex2-UFV}; a partir da 1.5 a forma
-recomendada é a classe \texttt{abntex2-ufv}. O pacote (\texttt{abntex2-ufv.sty}) continua
-funcionando, mas emite o aviso ``Uso obsoleto'' e \textbf{será descontinuado na versão 2.0}.
-Trabalhos novos devem começar com a classe, e os trabalhos em andamento devem ser migrados
-agora, pelos passos abaixo.
+\section{Migração para a versão 2.0}\label{sec:migracao}
+
+Até a versão 1.3.1 o uso era a classe \texttt{abntex2} com o pacote \texttt{abntex2-UFV}. As
+versões 1.5 a 1.8 aceitavam as duas formas, e a 2.0 tem \textbf{só a classe}
+\texttt{abntex2-ufv}: o arquivo \texttt{abntex2-ufv.sty} deixou de existir.
+
+\textbf{Quem já usa a classe} (versões 1.5 a 1.8) troca o arquivo \texttt{abntex2-ufv.cls},
+apaga o \texttt{abntex2-ufv.sty} e recompila; o texto e a diagramação não mudam, a não ser pela
+nota descritiva da folha de rosto, agora justificada. Quem está na 1.5 ou 1.6 deve ler
+também os dois avisos abaixo. Os comandos novos (\texttt{\textbackslash ufvsetup},
+\texttt{\textbackslash imprimirpretextuais}, \texttt{\textbackslash imprimirlistas} e
+\texttt{\textbackslash imprimirsumario}) são opcionais.
+
+\textbf{Quem usa a classe \texttt{abntex2} com o pacote} segue os passos numerados.
 
 \textbf{Atenção (versão 1.7).} Nas versões 1.5 e 1.6 a classe carregava, além do seu próprio
 layout, os pacotes \texttt{graphicx}, \texttt{csquotes}, \texttt{microtype},
@@ -74,10 +86,9 @@ A fonte de largura fixa do modelo é carregada com algarismos alinhados:
 \texttt{\textbackslash usepackage[scaled=0.88,lining]\{FiraMono\}}.
 
 \begin{enumerate}
-  \item \textbf{Atualize os arquivos.} Baixe os arquivos da versão 1.7 ou posterior e substitua os antigos.
-        O nome do pacote passou a ser em minúsculas: apague o \texttt{abntex2-UFV.sty} antigo
-        e use o \texttt{abntex2-ufv.cls} e o \texttt{abntex2-ufv.sty} novos, na mesma pasta do
-        seu arquivo principal (no Overleaf, envie os dois arquivos ao projeto).
+  \item \textbf{Atualize os arquivos.} Copie o \texttt{abntex2-ufv.cls} da versão 2.0 para a
+        pasta do seu arquivo principal (no Overleaf, envie-o ao projeto) e apague os
+        \texttt{abntex2-UFV.sty} e \texttt{abntex2-ufv.sty} antigos.
   \item \textbf{Troque o \texttt{\textbackslash documentclass}.} A classe já aplica os padrões
         do manual, então as opções \texttt{12pt}, \texttt{a4paper}, \texttt{oneside},
         \texttt{openright}, \texttt{english} e \texttt{brazilian} podem ser removidas. Mantenha
@@ -108,9 +119,10 @@ A fonte de largura fixa do modelo é carregada com algarismos alinhados:
         se forem os do modelo antigo: a classe já define links pretos, citações em azul,
         o título e o autor do \ac{pdf} e o espaçamento após ponto. Mantenha o
         \texttt{\textbackslash hypersetup} só se quiser algo diferente.
-  \item \textbf{Compile e confira.} Rode o \texttt{latexmk} (ou o seu editor) e verifique
-        que o aviso ``Uso obsoleto'' não aparece mais e que as listas, as siglas e as
-        referências saíram como antes.
+  \item \textbf{Compile e confira.} Rode o \texttt{latexmk} (ou o seu editor), leia os avisos
+        \texttt{Class abntex2-ufv Warning} do log (se o \texttt{\textbackslash usepackage}
+        antigo tiver ficado, a classe o ignora e avisa) e verifique que as listas, as siglas e
+        as referências saíram como antes.
 \end{enumerate}
 
 O exemplo abaixo resume as mudanças no preâmbulo. Antes (versão 1.3.1):
@@ -152,7 +164,26 @@ Depois (versão 1.7 ou posterior):
 \section{Dados do trabalho}
 
 Os dados são declarados no preâmbulo e impressos na capa, na folha de rosto e na folha
-de aprovação (\autoref{qua:dados}).
+de aprovação. O modo mais simples é reuni-los em \texttt{\textbackslash ufvsetup}:
+
+\begin{lstlisting}[style=exemplo, language={[LaTeX]TeX}]
+\ufvsetup{
+  titulo      = {Título do trabalho},
+  autor       = {Nome do Autor},
+  orientadora = {Nome da Orientadora},
+  membro      = {Dr. Nome do Membro da Banca},
+  membro      = {[UFV] Dra. Nome do Membro da Banca},
+  databanca   = {14 de janeiro de 2027},
+}
+\end{lstlisting}
+Ponha os valores entre chaves (é obrigatório quando há vírgula ou sinal de igual). A chave
+\texttt{membro} se repete, e a instituição, quando não é a UFV-CRP, vem entre colchetes antes
+do nome. As demais chaves têm o nome dos comandos do \autoref{qua:dados}, que também podem ser
+usados um a um; as exceções são \texttt{membro} (\texttt{\textbackslash membrobanca}),
+\texttt{sigla} (\texttt{\textbackslash siglainstituicaopadrao}) e \texttt{tipo}, com o valor
+\texttt{tcc}, \texttt{bacharelado} ou \texttt{licenciatura}. Já vêm preenchidos a instituição,
+o \emph{campus}, o curso (Sistemas de Informação), a cidade, o ano atual e a nota descritiva
+de \ac{tcc}.
 
 \begin{quadro}[htbp]
 \begin{ilustracao}{\caption{Comandos de dados do trabalho}\label{qua:dados}}{\elaboracaopropria}
@@ -180,7 +211,7 @@ de aprovação (\autoref{qua:dados}).
     \hline
     \textbackslash siglainstituicaopadrao\{...\} & Troca a sigla padrão (UFV-CRP) dos membros da banca \\
     \hline
-    \textbackslash preambuloUFV\{tipo\}\{curso\} & Nota descritiva padrão; \texttt{tipo} = \texttt{tcc}, \texttt{bacharelado} ou \texttt{licenciatura} \\
+    \textbackslash preambuloUFV\{tipo\}\{curso\} & Nota descritiva padrão; \texttt{tipo} = \texttt{tcc}, \texttt{bacharelado} ou \texttt{licenciatura}. A nota acrescenta ``bacharel em'' ou ``licenciatura em'' ao curso \\
     \hline
     \textbackslash preambulo\{...\} & Nota descritiva livre, para outros tipos de trabalho \\
     \hline
@@ -190,12 +221,28 @@ de aprovação (\autoref{qua:dados}).
 
 \section{Elementos pré-textuais}
 
-Imprimem-se na ordem: \texttt{\textbackslash imprimircapa}, \texttt{\textbackslash imprimirfolhaderosto},
-(ficha catalográfica, apenas em teses e dissertações),
-\texttt{\textbackslash imprimirfolhadeaprovacao}, ambientes \texttt{dedicatoria},
-\texttt{agradecimentos} e \texttt{epigrafe}, resumos (\texttt{resumo}, com
-\texttt{\textbackslash palavraschave\{a, b, c\}} e \texttt{\textbackslash keywords\{...\}}),
-listas de ilustrações, de tabelas, de siglas e de símbolos e, por último, o sumário.
+Os elementos seguem esta ordem:
+\begin{enumerate}
+  \item \texttt{\textbackslash imprimirpretextuais}: capa, folha de rosto e folha de aprovação
+        (com asterisco, \texttt{\textbackslash imprimirpretextuais*}, sem a folha de aprovação,
+        para o projeto de \ac{tcc});
+  \item ambientes \texttt{dedicatoria}, \texttt{agradecimentos} e \texttt{epigrafe}, opcionais;
+  \item resumos: ambiente \texttt{resumo}, com \texttt{\textbackslash palavraschave\{a, b, c\}} e
+        \texttt{\textbackslash keywords\{...\}};
+  \item \texttt{\textbackslash imprimirlistas}: listas de figuras, quadros, gráficos, códigos,
+        tabelas, siglas e abreviaturas. Só saem as que têm itens; ao criar o primeiro item de um
+        tipo, é preciso compilar de novo (o \texttt{latexmk} faz isso sozinho);
+  \item \texttt{\textbackslash imprimirsumario}.
+\end{enumerate}
+\begin{sloppypar}
+Para controlar cada elemento, use os comandos individuais:
+\texttt{\textbackslash pretextual}, \texttt{\textbackslash imprimircapa},
+\texttt{\textbackslash imprimirfolhaderosto}, \texttt{\textbackslash imprimirfolhadeaprovacao},
+\texttt{\textbackslash listoffigures*}, \texttt{\textbackslash listadesiglas} e
+\texttt{\textbackslash tableofcontents*}, entre outros. A ficha catalográfica só é exigida em
+teses e dissertações.
+\end{sloppypar}
+
 Dedicatória e epígrafe não têm título e ficam na parte inferior da folha, alinhadas à
 direita. Resumo: parágrafo único, de 150 a 500 palavras; as palavras-chave vêm separadas
 por ponto e vírgula e terminam em ponto (a macro faz isso a partir da lista com vírgulas).
@@ -274,9 +321,8 @@ com o termo em negrito. Veja o exemplo antes dos apêndices deste modelo.
         \texttt{latexmk} executa \texttt{pdflatex} e \texttt{biber} quantas vezes forem
         necessárias. O arquivo \texttt{latexmkrc} grava o \ac{pdf} na pasta do trabalho e
         todos os arquivos auxiliares em \texttt{build/}, e procura o
-        \texttt{abntex2-ufv.cls} (e o \texttt{.sty}) em \texttt{../../tex}; se você instalou o
-        pacote, ou copiou o template para outro lugar com esses dois arquivos na mesma pasta, apague essa
-        linha do \texttt{latexmkrc}.
+        \texttt{abntex2-ufv.cls} em \texttt{../../tex}; se você instalou o pacote, ou copiou o
+        template para outro lugar com a classe na mesma pasta, apague essa linha do \texttt{latexmkrc}.
   \item \textbf{Onde começar}: a pasta \texttt{doc/template} traz um trabalho vazio, pronto
         para ser preenchido; este documento (\texttt{doc/abntex2-ufv.pdf}, com o trabalho de
         exemplo em \texttt{doc/example}) é a documentação.

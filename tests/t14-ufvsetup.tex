@@ -1,0 +1,61 @@
+% \ufvsetup, \imprimirpretextuais, \imprimirlistas e \imprimirsumario. Só há figura, código e
+% siglas: as demais listas não podem sair. Confere também os dados e os metadados do PDF.
+\documentclass{abntex2-ufv}
+\usepackage{xurl}
+\DeclareUrlCommand\cod{\urlstyle{tt}}
+\DeclareAcronym{api}{short = API, long = Interface de Programação de Aplicações}
+\DeclareAcronym{art}{short = art., long = artigo, tag = abreviatura}
+\ufvsetup{
+  titulo      = {Título, com vírgula},
+  autor       = {Nome da Autora},
+  orientadora = {[UFV] Nome da Orientadora},
+  coorientador = {Nome do Coorientador},
+  membro      = {Dr. Primeiro Membro},
+  membro      = {[UFMG] Dra. Segunda Membro},
+  databanca   = {14 de janeiro de 2027},
+  data        = {2027},
+}
+\makeatletter
+\let\ufvtstarttoc\@starttoc   % registra as listas impressas
+\def\@starttoc#1{\global\@namedef{viu@#1}{}\ufvtstarttoc{#1}}
+\newcommand{\confere}[2]{\begingroup\protected@edef\x{#1}\def\y{#2}%
+  \edef\x{\detokenize\expandafter{\x}}\edef\y{\detokenize\expandafter{\y}}%
+  \ifx\x\y\else\PackageError{teste}{Esperado '\y', obtido '\x'}{}\fi\endgroup}
+\makeatother
+\begin{document}
+\makeatletter
+\confere{\imprimirtitulo}{Título, com vírgula}
+\confere{\imprimirorientador}{Nome da Orientadora}
+\confere{\imprimirorientadorsiglainst}{UFV}
+\confere{\ufv@papelorientador}{Orientadora}
+\confere{\imprimirdata}{2027}
+\confere{\@pdflang}{pt-BR}
+\makeatother
+\imprimirpretextuais
+\begin{resumo}
+Texto. \palavraschave{ação, dados}
+\makeatletter\ifx\ufv@temlistas\@empty\else % (da segunda compilação em diante)
+  \ifx\@pdfkeywords\@empty\PackageError{teste}{pdfkeywords vazio}{}\fi\fi\makeatother
+\end{resumo}
+\imprimirlistas
+\imprimirsumario
+\textual
+\chapter{Um}
+\ac{api} e \cod{a_b/c%d}.
+\begin{figure}[htbp]
+\begin{ilustracao}[\linewidth]{\caption{Figura}\label{f}}{\elaboracaopropria}\rule{2cm}{1cm}\end{ilustracao}
+\end{figure}
+\begin{codigo}[htbp]
+\begin{ilustracao}[\linewidth]{\caption{Código}\label{c}}{\elaboracaopropria}\texttt{x = 1}\end{ilustracao}
+\end{codigo}
+\makeatletter
+\def\tem#1#2{\ifcsname viu@#1\endcsname\def\x{sim}\else\def\x{nao}\fi\def\y{#2}\ifx\x\y\else
+  \PackageError{teste}{Lista #1: \x, esperado \y}{}\fi}
+% (na primeira compilação, sem .aux, ainda não há listas)
+\ifx\ufv@temlistas\@empty\else
+  \tem{lof}{sim}\tem{loc}{sim}\tem{loq}{nao}\tem{lgr}{nao}\tem{lot}{nao}\fi
+\makeatother
+% o registro para a próxima compilação (sem ele, os testes acima não valeriam nunca)
+\makeatletter\AtEndDocument{\def\x{|lof||loc|}\ifx\x\ufv@novaslistas\else
+  \PackageError{teste}{Listas registradas: \ufv@novaslistas}{}\fi}\makeatother
+\end{document}

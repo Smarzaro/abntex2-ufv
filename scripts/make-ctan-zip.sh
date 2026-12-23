@@ -1,6 +1,6 @@
 #!/bin/sh
 # Gera dist/abntex2-ufv.zip no formato de submissão à CTAN: uma pasta abntex2-ufv/ com
-# README.md, CHANGES.md, tex/ (abntex2-ufv.cls e .sty) e doc/ (documentação com o
+# README.md, CHANGES.md, tex/ (abntex2-ufv.cls) e doc/ (documentação com o
 # trabalho de exemplo e o template). A disposição é a mesma do repositório.
 #
 # Ficam de fora (só do repositório): .github/, scripts/, tests/, CITATION.cff, LICENSE,

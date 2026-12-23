@@ -1,4 +1,8 @@
 % Corpo comum dos testes: exercita capa, folhas, resumo, listas, siglas, ambientes e referências
+% a folha de rosto tem de sair antes da folha de aprovação, mesmo sem linha em branco entre elas
+\AtBeginEnvironment{folhaderosto}{\gdef\viurosto{}}
+\AtBeginEnvironment{folhadeaprovacao}{\ifdefined\viurosto\else
+  \PackageError{teste}{Folha de aprovacao antes da folha de rosto}{}\fi}
 \begin{document}
 \pretextual
 \imprimircapa

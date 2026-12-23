@@ -1,0 +1,9 @@
+% Sintaxe da abntex2 (\orientador[rótulo:]{nome}): o rótulo não vira instituição
+% RESULTADO: ok
+% ESPERA: PAPEL=Orientadora SIGLA=UFV-CRP ROTULO=Orientadora:
+\documentclass{abntex2-ufv}
+\orientador[Orientadora:]{Fulana}
+\makeatletter
+\typeout{PAPEL=\ufv@papelorientador\space SIGLA=\imprimirorientadorsiglainst\space
+  ROTULO=\imprimirorientadorRotulo}
+\begin{document}Texto.\end{document}

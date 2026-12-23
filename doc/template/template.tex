@@ -8,9 +8,9 @@
 %% (edição 2026-2; NBR 14724/2025, 6023/2025, 10520/2023)
 %%
 %% Arquivo em formato UTF-8. Compilar com pdflatex + biber (nesta pasta: latexmk).
-%% Precisa dos arquivos abntex2-ufv.cls e abntex2-ufv.sty (em ../../tex, ou o pacote instalado;
-%% se copiar este template para outro lugar, copie os dois para a mesma pasta e apague a
-%% linha ensure_path do latexmkrc).
+%% Precisa do arquivo abntex2-ufv.cls (em ../../tex, ou o pacote instalado; se copiar este
+%% template para outro lugar, copie a classe para a mesma pasta e apague a linha ensure_path
+%% do latexmkrc). A partir da versão 2.0 não existe mais o abntex2-ufv.sty.
 %%
 %% COMO USAR
 %%  1. Preencha os dados do trabalho (seção 3, "DADOS DO TRABALHO").
@@ -18,7 +18,8 @@
 %%     por \chapter). Se o texto crescer muito, veja a dica de separá-lo em arquivos com \input.
 %%     Coloque as imagens na pasta imagens/ e use \includegraphics{arquivo} (sem o nome da pasta).
 %%  3. Cadastre as referências em referencias.bib e cite com \cite{chave} e \textcite{chave}.
-%%  4. Descomente as listas e elementos opcionais de que precisar.
+%%  4. Descomente os elementos opcionais de que precisar. As listas (figuras, quadros, tabelas,
+%%     siglas etc.) saem sozinhas, só as que tiverem itens.
 %%
 %% Documentação completa, com exemplos, dicas de metodologia científica e de uso da classe:
 %% ../abntex2-ufv.pdf (fontes em ../abntex2-ufv.tex e ../example/). Código-fonte, tabelas
@@ -49,6 +50,14 @@
 % listagens e \texttt (funciona com pdflatex, LuaLaTeX e XeLaTeX); o restante da
 % configuração (pacote listings) está no guia de recursos
 %\usepackage[scaled=0.88,lining]{FiraMono}
+% Código longo no meio do texto: \cod{...} usa fonte de largura fixa e quebra a linha
+% em qualquer caractere, sem hífen. O conteúdo é digitado como está (_ & % # ~ $ sem
+% barra), por exemplo \cod{dados/brutos/2026-03-14/B08.tif} ou \cod{minha_funcao()}.
+% Use \texttt{...} para nomes curtos e para trechos com espaços ou acentos (\cod ignora
+% espaços e não aceita acentos no pdflatex nem formatação dentro); evite \cod em títulos
+% e legendas. Blocos de várias linhas ficam no lstlisting. (Não troque o nome para \codigo:
+% ele pertence ao ambiente codigo da classe, que deixaria de funcionar.)
+\DeclareUrlCommand\cod{\urlstyle{tt}}
 
 % ----------------------------------------------------------
 % 2. SIGLAS (opcional; pacote acro)
@@ -64,24 +73,22 @@
 % ----------------------------------------------------------
 % 3. DADOS DO TRABALHO (capa, folha de rosto e folha de aprovação)
 % ----------------------------------------------------------
-\titulo{Título do trabalho}
-\autor{Nome do Autor}
-\local{Rio Paranaíba}
-\data{\the\year}
-\orientador{Nome do Orientador}      % \orientadora{...} no feminino; instituição padrão: UFV-CRP
-%\coorientador{Nome do Coorientador} % \coorientadora{...} no feminino
-\instituicao{Universidade Federal de Viçosa}
-\campus{\emph{Campus} Rio Paranaíba}   % aparece na capa só com a opção capacampus
-\curso{Sistemas de Informação}
-\membrobanca{Dr. Nome do Membro da Banca}       % instituição padrão: UFV-CRP
-\membrobanca[UFV]{Dra. Nome do Membro da Banca} % ou informe a instituição entre colchetes
-%\databanca{14 de janeiro de 2026}              % se omitida, a folha de aprovação traz espaço em branco
-
-% Natureza do trabalho (nota descritiva da folha de rosto), conforme o manual da UFV:
-%   \preambuloUFV{tcc}{bacharel em Sistemas de Informação}  relatório final de TCC
-%   \preambuloUFV{bacharelado}{Sistemas de Informação}      monografia (bacharelado)
-%   \preambulo{texto livre}                                 outro tipo de trabalho
-\preambuloUFV{tcc}{bacharel em Sistemas de Informação}
+% Ponha os valores entre chaves. A instituição do orientador e dos membros da banca é UFV-CRP;
+% para outra, informe-a entre colchetes antes do nome: {[UFV] Dra. Nome}.
+\ufvsetup{
+  titulo     = {Título do trabalho},
+  autor      = {Nome do Autor},
+  orientador = {Nome do Orientador},          % ou orientadora = {...}
+  %coorientador = {Nome do Coorientador},     % ou coorientadora = {...}
+  membro     = {Dr. Nome do Membro da Banca}, % um por linha, na ordem de impressão
+  membro     = {[UFV] Dra. Nome do Membro da Banca},
+  %databanca = {14 de janeiro de 2027},       % sem ela, a folha traz espaço em branco
+  data       = {\the\year},                   % ano de depósito
+}
+% Já vêm preenchidos (acrescente acima só para mudar): curso = {Sistemas de Informação},
+% instituicao = {Universidade Federal de Viçosa}, campus, local = {Rio Paranaíba} e
+% tipo = tcc, a nota da folha de rosto (tcc, bacharelado ou licenciatura; para um texto
+% livre, use preambulo = {...}).
 
 % Aparência do PDF: a classe já define links pretos, citações em azul e os metadados
 % (título e autor). Para outra configuração: \hypersetup{...}
@@ -91,14 +98,9 @@
 % ----------------------------------------------------------
 % ELEMENTOS PRÉ-TEXTUAIS
 % ----------------------------------------------------------
-\pretextual
-
-\imprimircapa
-
-% Folha de rosto (a ficha catalográfica só é obrigatória em teses e dissertações)
-\imprimirfolhaderosto
-
-\imprimirfolhadeaprovacao
+% Capa, folha de rosto e folha de aprovação. No projeto (TCC I), sem folha de aprovação,
+% use \imprimirpretextuais* (com asterisco).
+\imprimirpretextuais
 
 % Dedicatória (opcional; sem título, texto na parte inferior à direita)
 %\begin{dedicatoria}
@@ -135,42 +137,16 @@
  \end{otherlanguage*}
 \end{resumo}
 
-% Listas de ilustrações: uma lista própria para cada tipo. Descomente as dos tipos que
-% existem no seu trabalho (e remova as demais).
-%\pdfbookmark[0]{\listfigurename}{lof}
-%\listoffigures*
-%\cleardoublepage
-
-%\pdfbookmark[0]{\listofquadrosname}{loq}
-%\listofquadros*
-%\cleardoublepage
-
-%\pdfbookmark[0]{\listofgraficosname}{lgr}
-%\listofgraficos*
-%\cleardoublepage
-
-%\pdfbookmark[0]{\listofcodigosname}{loc}
-%\listofcodigos*
-%\cleardoublepage
-
-%\pdfbookmark[0]{\listtablename}{lot}
-%\listoftables*
-%\cleardoublepage
-
-% Lista de siglas e lista de abreviaturas (opcionais): geradas pelo acro com as siglas e
-% abreviaturas declaradas e usadas no texto.
-%\listadesiglas
-%\listadeabreviaturas
+% Listas de figuras, quadros, gráficos, códigos, tabelas, siglas e abreviaturas: só saem as
+% que têm itens no trabalho (ao criar o primeiro item, compile de novo).
+\imprimirlistas
 
 % Lista de símbolos (opcional)
 %\begin{simbolos}
 %\item[$\infty$ ] Infinito
 %\end{simbolos}
 
-% Sumário
-\pdfbookmark[0]{\contentsname}{toc}
-\tableofcontents*
-\cleardoublepage
+\imprimirsumario
 
 % ----------------------------------------------------------
 % ELEMENTOS TEXTUAIS

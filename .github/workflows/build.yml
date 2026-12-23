@@ -27,7 +27,7 @@ jobs:
 
       - name: Verificar logs da documentação e do template
         run: |
-          if grep -E "^!|There were undefined references|Citation .* undefined|Please \(re\)run" \
+          if grep -E "^!|There were undefined references|Citation .* undefined|Please \(re\)run|^Class abntex2-ufv Warning" \
                doc/build/*.log doc/template/build/*.log; then
             echo "Problemas encontrados nos logs"; exit 1
           fi

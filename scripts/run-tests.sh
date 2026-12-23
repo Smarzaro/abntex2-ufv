@@ -62,8 +62,9 @@ mensagem() { # $1 = nome (em tests/mensagens)
   echo "ok     mensagens/$nome"
 }
 
-if [ "${1:-}" = "--um" ]; then   # uso interno: um item da fila
-  shift
+if [ "${1:-}" = "--um" ]; then   # uso interno: um item da fila (a linha inteira num só argumento)
+  # shellcheck disable=SC2086
+  set -- $2
   if [ "$1" = mensagem ]; then mensagem "$2"; else documento "$2" "$3" "$4"; fi
   exit $?
 fi
@@ -97,7 +98,8 @@ fi
 
 # o biber (Windows) se descompacta num cache na primeira execução: duas ao mesmo tempo colidem
 command -v biber >/dev/null 2>&1 && biber --version >/dev/null 2>&1
-xargs -P "${TESTES_PARALELOS:-4}" -L 1 sh "$raiz/scripts/run-tests.sh" --um < "$fila" > build/resultado.txt 2>&1
+# (-I, e não -L: a imagem do CI usa o xargs do BusyBox, que não tem -L)
+xargs -P "${TESTES_PARALELOS:-4}" -I ITEM sh "$raiz/scripts/run-tests.sh" --um ITEM < "$fila" > build/resultado.txt 2>&1
 cat build/resultado.txt
 falhas="$(grep -c '^FALHA' build/resultado.txt)"; oks="$(grep -c '^ok ' build/resultado.txt)"
 total="$(grep -c '' "$fila")"

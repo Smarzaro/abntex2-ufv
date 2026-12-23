@@ -6,7 +6,7 @@
 [![CTAN](https://img.shields.io/ctan/v/abntex2-ufv)](https://ctan.org/pkg/abntex2-ufv)
 
 
-**Version 1.8** (2026-11-02)
+**Version 2.0** (2026-12-23)
 
 **Summary (English):** abntex2-ufv is a LaTeX class, built on top of the
 abnTeX2 class, for undergraduate final theses (TCC) of the Information
@@ -19,12 +19,10 @@ list (via `acro`), glossary, figure/table/chart captions with source and
 notes, and biblatex-abnt tweaks. The class is a thin layer: it sets the
 defaults (12pt, A4, one-sided, Brazilian Portuguese), loads only what it
 needs itself (the author's own packages, such as graphicx and biblatex, are
-loaded in the document preamble, as in the template), and loads the
-customization package `abntex2-ufv.sty`. It requires LaTeX 2022-06 or newer
-(`\DeclareKeys`). Versions 1.5 and later are transition releases: using
-the `.sty` directly on top of `abntex2` still works but is deprecated, and
-the `.sty` will be discontinued in version 2.0, so theses should be migrated
-to `\documentclass{abntex2-ufv}`. The documentation (in Portuguese)
+loaded in the document preamble, as in the template). Since version 2.0
+everything is in a single file, `abntex2-ufv.cls`; the old package
+`abntex2-ufv.sty` no longer exists. It requires LaTeX 2022-06 or newer
+(`\DeclareKeys`). The documentation (in Portuguese)
 contains a complete example thesis, and an empty template is included.
 
 This material is subject to the LaTeX Project Public License 1.3c.
@@ -53,8 +51,7 @@ reconhece e você controla as opções.
 
 | Arquivo/pasta | Descrição |
 |---|---|
-| `tex/abntex2-ufv.cls` | a classe: padrões do manual e pacotes de uso comum |
-| `tex/abntex2-ufv.sty` | a personalização (margens, fonte, capa, folha de rosto, folha de aprovação, resumo, listas, siglas, glossário, ilustrações, tabelas e quadros, ajustes do biblatex-abnt); carregada pela classe. O uso direto com `\usepackage` está obsoleto (será descontinuado na 2.0) |
+| `tex/abntex2-ufv.cls` | a classe, em arquivo único: opções, layout do manual, dados do trabalho, capa e folhas, listas, siglas, glossário, ilustrações, tabelas e quadros, ajustes do biblatex-abnt |
 | `doc/abntex2-ufv.pdf` | **documentação** com um trabalho de exemplo completo, dicas de metodologia científica e de uso da classe, e exemplos de referências, tabelas e quadros (fontes: `doc/abntex2-ufv.tex` e `doc/example/`) |
 | `doc/template/` | **template (modelo vazio)**: copie esta pasta e escreva o seu trabalho |
 | `CHANGES.md` | histórico de versões |
@@ -68,11 +65,36 @@ Opções (todas opcionais): `twoside`, `openany`, `11pt`, `10pt`,
 \documentclass[twoside, fonte=arial]{abntex2-ufv}
 ```
 
-> **Versões 1.5 e seguintes (transição).** O uso antigo,
-> `\documentclass{abntex2}` + `\usepackage{abntex2-ufv}`, continua
-> funcionando, mas emite um aviso e **o `.sty` será descontinuado na versão
-> 2.0**. Trabalhos novos devem usar a classe, e os trabalhos em andamento
-> devem ser migrados (veja [Migração](#migração-do-pacote-para-a-classe)).
+Um trabalho completo, com os elementos pré-textuais, fica assim:
+
+```latex
+\documentclass{abntex2-ufv}
+% ... pacotes (graphicx, csquotes, biblatex etc.; veja o template)
+\ufvsetup{
+  titulo     = {Título do trabalho},
+  autor      = {Nome do Autor},
+  orientador = {Nome do Orientador},
+  membro     = {Dr. Nome do Membro da Banca},
+  membro     = {[UFV] Dra. Nome do Membro da Banca},
+}
+\begin{document}
+\imprimirpretextuais   % capa, folha de rosto e folha de aprovação
+% ... resumos
+\imprimirlistas        % só as listas (figuras, quadros, siglas...) que têm itens
+\imprimirsumario
+\textual
+\chapter{Introdução}
+% ...
+\end{document}
+```
+
+Os comandos de antes (`\titulo`, `\autor`, `\imprimircapa`, `\listoffigures*` etc.)
+continuam valendo. Instituição, *campus*, curso, cidade e ano já vêm preenchidos.
+
+> **Versão 2.0.** O `abntex2-ufv.sty` deixou de existir. Documentos com
+> `\documentclass{abntex2}` + `\usepackage{abntex2-ufv}` precisam trocar as duas
+> linhas por `\documentclass{abntex2-ufv}` (veja
+> [Migração](#migração-para-a-versão-20)).
 
 Para começar um trabalho, use a pasta `doc/template`:
 
@@ -88,15 +110,19 @@ nome da pasta.
 O `latexmkrc` grava o PDF na própria pasta e os arquivos auxiliares em
 `build/` (ignorada pelo git), e procura o `abntex2-ufv.cls` em `../../tex`.
 Se o pacote estiver instalado, ou se copiar o template para outro lugar
-junto com o `.cls` e o `.sty`, apague a linha `ensure_path` do `latexmkrc`.
+junto com o `.cls`, apague a linha `ensure_path` do `latexmkrc`.
 
-## Migração do pacote para a classe
+## Migração para a versão 2.0
 
-Resumo (o passo a passo completo está na seção "Migração do pacote para
-a classe" do Apêndice C da documentação, [`abntex2-ufv.pdf`](doc/abntex2-ufv.pdf)):
+**Quem já usa `\documentclass{abntex2-ufv}` (1.5 a 1.8)** só precisa trocar o
+`abntex2-ufv.cls` e apagar o `abntex2-ufv.sty` da pasta. Quem está na 1.5 ou 1.6 deve
+também carregar os pacotes que a classe deixou de carregar na 1.7 (veja abaixo).
 
-1. Substitua os arquivos pelos da versão 1.5 ou posterior (o nome agora é em
-   minúsculas: apague o `abntex2-UFV.sty` antigo).
+**Quem usa `\documentclass{abntex2}` com o pacote** segue os passos abaixo (o passo a
+passo completo está no Apêndice C da documentação, [`abntex2-ufv.pdf`](doc/abntex2-ufv.pdf)):
+
+1. Copie o `abntex2-ufv.cls` da versão 2.0 e apague os `abntex2-UFV.sty` e
+   `abntex2-ufv.sty` antigos.
 2. Troque `\documentclass[...]{abntex2}` por `\documentclass{abntex2-ufv}`.
    Remova as opções que já são padrão (`12pt`, `a4paper`, `oneside`,
    `openright`, `english`, `brazilian`) e leve as opções do pacote
@@ -111,7 +137,8 @@ a classe" do Apêndice C da documentação, [`abntex2-ufv.pdf`](doc/abntex2-ufv.
    `\graphicspath{{imagens/}}` no preâmbulo.
 7. Apague o `\hypersetup` e o `\frenchspacing` do modelo antigo (a classe já os
    define).
-8. Compile e confira que o aviso "Uso obsoleto" não aparece mais.
+8. Compile e leia os avisos da classe (`Class abntex2-ufv Warning`): eles dizem o que falta
+   ou o que ainda pode ser apagado.
 
 > **Da 1.5/1.6 para a 1.7:** a classe deixou de carregar `graphicx`, `csquotes`,
 > `microtype`, `booktabs`, `tabularx`, `multirow` e `biblatex`. Acrescente-os ao
@@ -150,7 +177,7 @@ Cada versão é publicada em [Releases](https://github.com/Smarzaro/abntex2-ufv/
 | `abntex2-ufv.zip` | pacote no formato da CTAN |
 
 No **Overleaf**: *New Project* → *Upload Project* → escolha
-`abntex2-ufv-template.zip` (ou o do exemplo). O projeto já traz o `.cls` e o `.sty`
+`abntex2-ufv-template.zip` (ou o do exemplo). O projeto já traz o `abntex2-ufv.cls`
 na raiz; use o compilador pdfLaTeX (o `biber` roda automaticamente).
 Os links `.../releases/latest/download/...` sempre apontam para a versão mais recente.
 As versões 1.5 e anteriores usam os nomes antigos (`abntex2-ufv-modelo.zip` e
@@ -181,8 +208,8 @@ e atualize `version` e `date` para a versão que você usou):
   title        = {abntex2-ufv: classe {LaTeX} para trabalhos de conclusão de curso de
                   Sistemas de Informação da {UFV} ({Campus} Rio Paranaíba)},
   shorttitle   = {abntex2-ufv},
-  version      = {1.8},
-  date         = {2026-11-02},
+  version      = {2.0},
+  date         = {2026-12-23},
   year         = {2026},
   organization = {Universidade Federal de Viçosa},
   location     = {Rio Paranaíba},

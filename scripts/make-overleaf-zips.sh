@@ -1,9 +1,9 @@
 #!/bin/sh
 # Gera, em dist/, dois projetos prontos para enviar ao Overleaf (New Project > Upload Project):
-#   abntex2-ufv-template.zip  template vazio: abntex2-ufv.cls, .sty, template.tex,
+#   abntex2-ufv-template.zip  template vazio: abntex2-ufv.cls, template.tex,
 #                             imagens/, referencias.bib (tudo na raiz do projeto)
 #   abntex2-ufv-example.zip   documentação com o trabalho de exemplo completo: abntex2-ufv.tex,
-#                             example/, abntex2-ufv.cls e .sty (tudo na raiz do projeto)
+#                             example/, abntex2-ufv.cls (tudo na raiz do projeto)
 # Os nomes dos zips são fixos para que o link .../releases/latest/download/<nome> não mude.
 # Uso (na raiz do repositório):  sh scripts/make-overleaf-zips.sh
 set -eu
@@ -24,7 +24,7 @@ copiar() { # $1 = pasta de origem, $2 = pasta de destino
     mkdir -p "$2/$(dirname "$rel")"
     cp "$f" "$2/$rel"
   done
-  cp tex/abntex2-ufv.cls tex/abntex2-ufv.sty "$2/"
+  cp tex/abntex2-ufv.cls "$2/"
 }
 
 copiar doc/template "$tmp/template"

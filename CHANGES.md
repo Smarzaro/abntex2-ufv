@@ -1,5 +1,45 @@
 # Changes
 
+## 2.0 (2026-12-23)
+
+- **Breaking: single file.** The package `abntex2-ufv.sty` no longer exists; its code is now
+  part of `abntex2-ufv.cls`. Documents that use `\documentclass{abntex2}` with
+  `\usepackage{abntex2-ufv}` must switch to `\documentclass{abntex2-ufv}`. Documents that
+  already use the class need no change: the page layout is the same as in 1.8. A leftover
+  `\usepackage{abntex2-ufv}` (or `abntex2-UFV`) on top of the class is ignored with a
+  warning, even if an old copy of the `.sty` is still in the folder or in the installation.
+- **Changed: `\preambuloUFV{tcc}{...}`** now takes only the program name and adds "bacharel
+  em" itself, as `bacharelado` already did. If the degree is already in the argument (1.x
+  style, `{bacharel em ...}`) it is not repeated, so old documents print the same text.
+- New `\ufvsetup{titulo = {...}, autor = {...}, ...}`: all thesis data in one place. Keys:
+  `titulo`, `autor`, `orientador`, `orientadora`, `coorientador`, `coorientadora`, `membro`
+  (repeatable), `databanca`, `tipo`, `preambulo`, `curso`, `campus`, `instituicao`, `sigla`,
+  `local`, `data`. The institution goes in brackets before the name (`membro = {[UFV] Dra.
+  Nome}`). The individual commands still work.
+- New `\imprimirpretextuais` (cover, title page and approval page; the starred form omits the
+  approval page, for project proposals), `\imprimirlistas` (only the lists of figures,
+  charts, graphs, code, tables, acronyms and abbreviations that have entries, with PDF
+  bookmarks) and `\imprimirsumario`.
+- Defaults for the institution, campus, program, city, year (current) and descriptive note
+  (`tcc`). To print no note, use `\preambulo{}`.
+- Clear messages: invalid `fonte=` value (error), unknown class option, missing `\titulo` or
+  `\autor` (error naming the command, instead of "Undefined control sequence \theauthor"),
+  missing advisor or examiners, unknown `\ufvsetup` key, and a preamble command that
+  redefines `\codigo`, `\quadro` or another command used by an environment of the class.
+- `\orientador[Orientadora:]{Name}` (abntex2 syntax, label ending with a colon) is taken as the
+  label; it used to be printed as the institution.
+- `\listadesiglas` and `\listadeabreviaturas` print nothing when no entry was used (they used
+  to print a heading over an empty list).
+- Fix: `\imprimirfolhaderosto` no longer takes the next token as an argument (a bug in
+  abntex2). Without a blank line after it, the approval page was printed before the title page.
+- PDF metadata: language (`pt-BR`) and keywords (from `\palavraschave`).
+- The descriptive note on the title and approval pages is justified, no longer ragged right.
+- Template rewritten with the new commands, plus `\cod{...}` for long inline code that breaks
+  at any character.
+- Tests: `tests/mensagens/` checks errors and warnings; `t3` is now the migration test and
+  `t14` covers the new commands. `scripts/run-tests.sh` runs tests in parallel and accepts the
+  names of the tests to run.
+
 ## 1.8 (2026-11-02)
 
 - New environments `quadrolongo` and `tabelalonga` for charts (quadros) and tables that

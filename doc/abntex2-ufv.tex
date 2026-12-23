@@ -3,12 +3,11 @@
 %% para o curso de Sistemas de Informação da Universidade Federal de
 %% Viçosa - Campus de Rio Paranaíba
 %% Autor: Rodrigo Smarzaro (smarzaro@ufv.br)
-%% Versão 1.8 (transição para a classe) - baseado no Manual de Normalização de Trabalhos
+%% Versão 2.0 - baseado no Manual de Normalização de Trabalhos
 %% Acadêmicos da UFV (edição 2026-2; NBR 14724/2025, 6023/2025, 10520/2023)
 %% Arquivo em formato UTF-8
 %% Compilar com pdflatex + biber (nesta pasta: latexmk)
-%% Precisa dos arquivos ../tex/abntex2-ufv.cls e ../tex/abntex2-ufv.sty (ou do pacote
-%% instalado; veja o README)
+%% Precisa do arquivo ../tex/abntex2-ufv.cls (ou do pacote instalado; veja o README)
 %%
 %% Este documento é a DOCUMENTAÇÃO do pacote: mostra todos os recursos, com dicas de
 %% metodologia científica e de uso da classe. Para escrever o seu trabalho, comece
@@ -153,61 +152,28 @@
 % ---
 % DADOS DO TRABALHO (capa, folha de rosto e folha de aprovação)
 % ---
-\titulo{Guia de uso do abntex2-ufv: trabalho de exemplo para Sistemas de Informação}
-\autor{Rodrigo Smarzaro}
-\local{Rio Paranaíba}
-\data{\the\year}
-\orientador{Nome do Orientador}      % \orientadora{...} para orientadora; instituição padrão: UFV-CRP
-%\coorientador{Nome do Coorientador} % \coorientadora{...} no feminino
-\instituicao{Universidade Federal de Viçosa}
-
-\campus{\emph{Campus} Rio Paranaíba}   % aparece na capa só com a opção capacampus
-\curso{Sistemas de Informação}
-\membrobanca{Dr. Membro da Banca A}          % instituição padrão: UFV-CRP
-\membrobanca[UFV]{Dra. Membro da Banca B}    % ou informe a instituição entre colchetes
-%\databanca{14 de janeiro de 2025}           % se omitida, a folha de aprovação traz espaço em branco
-
-% Natureza do trabalho (nota descritiva da folha de rosto), conforme o manual da UFV:
-% \preambuloUFV{tcc|bacharelado|licenciatura}{título}   ou   \preambulo{texto livre}
-\preambuloUFV{tcc}{Sistemas de Informação}
-
-% ---
-% Configurações de aparência do PDF final
-% (para impressão, troque as cores dos links por black)
-\makeatletter
-\hypersetup{
-        pdftitle={\@title},
-        pdfauthor={\@author},
-        pdfsubject={\imprimirpreambulo},
-        pdfcreator={LaTeX with abnTeX2},
-        colorlinks=true,   % false: links em frame; true: links coloridos
-        linkcolor=black,   % cor dos links no documento
-        citecolor=blue,    % cor dos links para a bibliografia
-        filecolor=magenta, % cor dos links para arquivos
-        urlcolor=blue,     % cor dos links para sites
-        bookmarksdepth=4   % profundidade do sumário do PDF
+\ufvsetup{
+  titulo     = {Guia de uso do abntex2-ufv: trabalho de exemplo para Sistemas de Informação},
+  autor      = {Rodrigo Smarzaro},
+  orientador = {Nome do Orientador},       % ou orientadora = {...}; instituição padrão: UFV-CRP
+  %coorientador = {Nome do Coorientador},  % ou coorientadora = {...}
+  membro     = {Dr. Membro da Banca A},    % um por linha, na ordem de impressão
+  membro     = {[UFV] Dra. Membro da Banca B},   % outra instituição: entre colchetes
+  %databanca = {14 de janeiro de 2027},    % sem ela, a folha de aprovação traz espaço em branco
 }
-\makeatother
-% ---
+% Padrões da classe (acrescente acima só para mudar): curso, campus, instituicao, local,
+% data (ano atual) e tipo = tcc (nota descritiva da folha de rosto).
+
+% Aparência do PDF: a classe já define links pretos, citações em azul e os metadados.
+% Para outra configuração (por exemplo, impressão): \hypersetup{citecolor=black, urlcolor=black}
 
 \begin{document}
-% Retira espaço extra obsoleto entre as frases.
-\frenchspacing
 
 % ----------------------------------------------------------
 % ELEMENTOS PRÉ-TEXTUAIS
 % ----------------------------------------------------------
-\pretextual
-
-% Capa
-\imprimircapa
-
-% Folha de rosto (a ficha catalográfica só é obrigatória em teses e dissertações)
-\imprimirfolhaderosto
-% ---
-
-% Folha de aprovação
-\imprimirfolhadeaprovacao
+% Capa, folha de rosto e folha de aprovação (no projeto, \imprimirpretextuais*)
+\imprimirpretextuais
 
 % Dedicatória (opcional; sem título, texto na parte inferior à direita)
 \begin{dedicatoria}
@@ -260,34 +226,9 @@ trabalho.
  \end{otherlanguage*}
 \end{resumo}
 
-% Listas de ilustrações: uma lista própria para cada tipo (manual UFV 3.1.11).
-% Mantenha apenas as listas dos tipos que existem no seu trabalho.
-\pdfbookmark[0]{\listfigurename}{lof}
-\listoffigures*
-\cleardoublepage
-
-\pdfbookmark[0]{\listofquadrosname}{loq}
-\listofquadros*
-\cleardoublepage
-
-\pdfbookmark[0]{\listofgraficosname}{lgr}
-\listofgraficos*
-\cleardoublepage
-
-\pdfbookmark[0]{\listofcodigosname}{loc}
-\listofcodigos*
-\cleardoublepage
-
-% Lista de tabelas
-\pdfbookmark[0]{\listtablename}{lot}
-\listoftables*
-\cleardoublepage
-% ---
-
-% Lista de siglas e lista de abreviaturas (opcionais; o manual recomenda uma lista própria
-% para cada tipo). São geradas pelo acro com as siglas e abreviaturas usadas no texto.
-\listadesiglas
-%\listadeabreviaturas   % use se declarou abreviaturas (tag = abreviatura)
+% Listas de ilustrações, tabelas, siglas e abreviaturas: uma própria para cada tipo (manual
+% UFV 3.1.11), só as que têm itens.
+\imprimirlistas
 
 % Lista de símbolos (opcional)
 % sintaxe: \item [simbolo] Descrição do símbolo
@@ -295,11 +236,7 @@ trabalho.
 %\item[$\infty$ ] Infinito
 %\end{simbolos}
 
-% Sumário
-\pdfbookmark[0]{\contentsname}{toc}
-\tableofcontents*
-\cleardoublepage
-% ---
+\imprimirsumario
 
 % ----------------------------------------------------------
 % ELEMENTOS TEXTUAIS

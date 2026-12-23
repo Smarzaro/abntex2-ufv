@@ -1,0 +1,16 @@
+% Documento da versão 1.x que trocou só o \documentclass: o \usepackage antigo é ignorado (com
+% aviso), as opções globais antigas são aceitas e a nota do TCC não repete "bacharel em".
+\documentclass[12pt, openright, oneside, a4paper, english, brazilian]{abntex2-ufv}
+\usepackage[fonte=arial]{abntex2-ufv}
+\usepackage{abntex2-UFV}
+\usepackage[T1]{fontenc}
+\input{dados}
+\preambuloUFV{tcc}{bacharel em Sistemas de Informação}
+\makeatletter
+\AtBeginDocument{%
+  \protected@edef\nota{\imprimirpreambulo}%
+  \def\conta#1bacharel em #2bacharel em #3\fim{\ifx\relax#3\relax\else
+    \PackageError{teste}{Grau repetido na nota}{}\fi}%
+  \expandafter\conta\nota bacharel em \fim}
+\makeatother
+\input{corpo}

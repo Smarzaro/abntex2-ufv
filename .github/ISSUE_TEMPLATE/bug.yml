@@ -10,7 +10,7 @@ body:
     id: versao
     attributes:
       label: Versão da classe
-      description: Aparece no log (`abntex2-ufv ... v1.7`) ou na macro `\ufvversion`.
+      description: Aparece no log (`abntex2-ufv ... v2.0`) ou na macro `\ufvversion`.
       placeholder: "1.7"
     validations:
       required: true

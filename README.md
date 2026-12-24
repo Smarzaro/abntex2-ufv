@@ -128,7 +128,9 @@ passo completo está no Apêndice C da documentação, [`abntex2-ufv.pdf`](doc/a
    `openright`, `english`, `brazilian`) e leve as opções do pacote
    (`fonte=`, `capacampus`) para os colchetes da classe.
 3. Apague `\usepackage{abntex2-UFV}`, `fontenc` e `indentfirst` (a classe os
-   carrega). Mantenha os demais pacotes no preâmbulo.
+   carrega), além de `inputenc` (desnecessário) e `lmodern`: se o `lmodern` ficar, o
+   texto sai em Latin Modern, sem nenhum aviso, e não em Times ou Arial, como pede o
+   manual. Mantenha os demais pacotes no preâmbulo.
 4. Mantenha o `biblatex` e o `xurl` no preâmbulo; apague `\urlstyle{same}`,
    `\setlength{\bibparsep}{10pt}` (deixava as referências mais afastadas que uma
    linha em branco) e `\setlength{\emergencystretch}` (a classe define o resto).
